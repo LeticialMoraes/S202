@@ -1,3 +1,4 @@
+import os
 # main.py
 import pymongo
 from database import Database
@@ -12,7 +13,7 @@ def main():
 
     try:
         # Conectar ao servidor MongoDB
-        connectionString = "mongodb+srv://root:root@cluster0.hcb8ghs.mongodb.net/"
+        connectionString = os.environ["MONGODB_URI"]
         client = pymongo.MongoClient(connectionString, tlsAllowInvalidCertificates=True)
     
 
