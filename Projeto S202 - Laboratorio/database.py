@@ -1,3 +1,4 @@
+import os
 from typing import Collection
 import pymongo # pip install pymongo
 from dataset import dataset
@@ -9,7 +10,7 @@ class Database:
 
     def connect(self, database, collection):
         try:
-            connectionString = "mongodb+srv://root:root@cluster0.hcb8ghs.mongodb.net/"
+            connectionString = os.environ["MONGODB_URI"]
             self.clusterConnection = pymongo.MongoClient(
                 connectionString,
                 tlsAllowInvalidCertificates=True
