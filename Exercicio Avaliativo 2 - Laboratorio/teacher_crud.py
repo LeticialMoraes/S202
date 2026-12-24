@@ -1,8 +1,9 @@
+import os
 from database import Database
 
 class TeacherCRUD:
     def __init__(self):
-        self.db = Database("bolt://44.199.203.150:7687", "neo4j", "incentives-reinforcements-authorization")
+        self.db = Database(os.environ["NEO4J_URI"], os.environ["NEO4J_USER"], os.environ["NEO4J_PASSWORD"])
 
     def create(self, name, ano_nasc, cpf):
         query = "CREATE (:Teacher {name: $name, ano_nasc: $ano_nasc, cpf: $cpf})"
