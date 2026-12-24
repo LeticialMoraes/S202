@@ -1,7 +1,8 @@
+import os
 from database import Database
 from GameDatabase import GameDatabase
 
-db = Database("bolt://44.200.4.98:7687", "neo4j", "radians-leaks-towns")
+db = Database(os.environ["NEO4J_URI"], os.environ["NEO4J_USER"], os.environ["NEO4J_PASSWORD"])
 db.drop_all()
 
 game_db = GameDatabase(db)
