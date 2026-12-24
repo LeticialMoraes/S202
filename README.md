@@ -47,7 +47,16 @@ cd S202
 pip install pymongo neo4j cassandra-driver
 ```
 
-Configure a conexão com o seu próprio banco no código, entre na pasta desejada e execute o arquivo principal, por exemplo:
+As credenciais não ficam no código. Defina as variáveis de ambiente do banco que for usar:
+
+| Variável | Uso |
+|---|---|
+| `MONGODB_URI` | Endereço de conexão do MongoDB Atlas |
+| `NEO4J_URI`, `NEO4J_USER` e `NEO4J_PASSWORD` | Conexão com o Neo4j |
+
+Para o Cassandra, coloque na pasta `Exercicio Avaliativo 4` o seu token (`atividade4-token.json`) e o pacote de conexão do Astra (`secure-connect-atividade4.zip`). Não envie esses arquivos para o repositório.
+
+Depois, entre na pasta desejada e execute o arquivo principal, por exemplo:
 
 ```bash
 cd "Projeto S202 - Laboratorio"
