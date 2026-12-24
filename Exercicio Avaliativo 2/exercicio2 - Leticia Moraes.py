@@ -1,3 +1,4 @@
+import os
 from neo4j import GraphDatabase
 from neo4j.exceptions import ServiceUnavailable
 
@@ -15,9 +16,9 @@ class Neo4jClient:
             return result.data()
 
 # Configurações de conexão ao seu banco de dados Neo4j
-uri = "neo4j+s://96b60228.databases.neo4j.io"  # URI do seu banco de dados Neo4j
-user = "neo4j"  # Usuário do seu banco de dados Neo4j
-password = "6n57xnHrvUccE5Q8N-UE_gvLdXxHxha1K-8tbOarP5Y"  # Senha do seu banco de dados Neo4j
+uri = os.environ["NEO4J_URI"]  # URI do seu banco de dados Neo4j
+user = os.environ["NEO4J_USER"]  # Usuário do seu banco de dados Neo4j
+password = os.environ["NEO4J_PASSWORD"]  # Senha do seu banco de dados Neo4j
 
 # Inicializa o cliente de consulta ao Neo4j
 client = Neo4jClient(uri, user, password)
