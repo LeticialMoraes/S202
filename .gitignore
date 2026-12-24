@@ -1,0 +1,8 @@
+# Credenciais
+.env
+*-token.json
+secure-connect-*.zip
+
+# Python
+__pycache__/
+*.pyc
